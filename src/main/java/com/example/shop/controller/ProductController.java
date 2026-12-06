@@ -1,16 +1,25 @@
 package com.example.shop.controller;
 
-import com.example.shop.model.Product;
-import com.example.shop.service.ProductService;
-import jakarta.validation.Valid;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import java.net.URI;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.shop.model.Product;
+import com.example.shop.service.ProductService;
+
+import jakarta.validation.Valid;
 /**
  * REST API for products. Request and response bodies are JSON.
  */
@@ -56,11 +65,14 @@ public class ProductController {
         return ResponseEntity.noContent().build();
     }
     
+    // GET /api/products/statistics
     @GetMapping("/statistics")
-    public Map<String, Object> getStatistics() {
+    public ResponseEntity<Map<String, Object>> statistics() {
         Map<String, Object> stats = new LinkedHashMap<>();
-        stats.put("totalProducts", productService.count());
-        stats.put("contributorStudentId", "79835");
-        return stats;
-    }
+        stats.put("totalProducts", productService.countAll());   // counted from the database
+        stats.put("contributorStudentId", "78879");
+        return ResponseEntity.ok(stats);
+}
+
+
 }
