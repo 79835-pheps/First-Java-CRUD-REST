@@ -76,5 +76,5 @@ Stored in [`doc/`](doc): application running, GET / POST / PUT / DELETE, name fi
 
 ## Pull Requests
 
-- Statistics endpoint merged into this repository: LINK_TO_PR_IN_THIS_REPO
-- My contribution merged into my partner's repository: LINK_TO_PR_IN_PARTNER_REPO
+- Statistics endpoint merged into this repository: (https://github.com/79835-pheps/First-Java-CRUD-REST)
+- My contribution merged into my partner's repository: (https://github.com/78879commits/First-Java-CRUD-REST)
