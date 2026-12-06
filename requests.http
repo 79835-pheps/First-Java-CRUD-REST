@@ -1,0 +1,52 @@
+### Product Catalog REST API - click "Send Request" (REST Client extension) above each request
+
+### App info
+GET http://localhost:8080/api/info
+
+### List all products
+GET http://localhost:8080/api/products
+
+### Get product 1
+GET http://localhost:8080/api/products/1
+
+### Filter by name
+GET http://localhost:8080/api/products?name=laptop
+
+### Add a product  -> 201 Created
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "USB-C Charger",
+  "category": "Electronics",
+  "price": 79.90
+}
+
+### Update product 2  -> 200 OK
+PUT http://localhost:8080/api/products/2
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse Silent",
+  "category": "Electronics",
+  "price": 99.99
+}
+
+### Delete product 3  -> 204 No Content
+DELETE http://localhost:8080/api/products/3
+
+### Error: product not found  -> 404
+GET http://localhost:8080/api/products/500
+
+### Error: invalid data  -> 400
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "category": "Home",
+  "price": -10
+}
+
+### Statistics (added by partner via Pull Request)
+GET http://localhost:8080/api/products/statistics
