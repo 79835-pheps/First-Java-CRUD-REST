@@ -2,8 +2,8 @@
 
 Spring Boot application that manages a **product catalogue** and exposes CRUD operations through a JSON REST API.
 
-- **Student ID:** 78879
-- **Statistics endpoint contributed by:** 79835
+- **Student ID:** 79835
+- **Statistics endpoint contributed by:** 78879
 
 ## Tech stack
 
